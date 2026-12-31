@@ -6,8 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CRM Centro Rodados</title>
 <script src="https://cdn.tailwindcss.com"></script>
+
 <style>
 body{font-family:Arial,sans-serif;background:#f1f5f9}
+[hidden]{display:none!important}
 .dark body{background:#0f172a;color:#e2e8f0}
 .dark .panel{background:#1e293b;border-color:#334155;color:#e2e8f0}
 .dark input,.dark select{background:#0f172a;color:white;border-color:#475569}
@@ -23,43 +25,47 @@ button{cursor:pointer}
 
 <body class="min-h-screen">
 
- 
+<!-- PANTALLA DE ACCESO -->
 <section id="loginScreen" class="min-h-screen flex items-center justify-center p-5 bg-slate-900">
-  <div class="bg-white rounded-2xl shadow-2xl p-7 w-full max-w-md text-slate-800">
-    <div class="text-center mb-7">
-      <div class="text-5xl mb-3">🏍️</div>
-      <h1 class="text-2xl font-extrabold">CENTRO RODADOS</h1>
-      <p class="text-sm text-slate-500 mt-2">CRM Comercial · Acceso privado</p>
-    </div>
+ <div class="bg-white rounded-2xl shadow-2xl p-7 w-full max-w-md text-slate-800">
 
-    <form id="loginForm" class="space-y-4">
-      <div>
-        <label class="block text-sm font-bold mb-1">Usuario</label>
-        <input id="loginUsuario" type="text" autocomplete="username"
-          required class="w-full border rounded-xl p-3">
-      </div>
-
-      <div>
-        <label class="block text-sm font-bold mb-1">Contraseña</label>
-        <input id="loginPassword" type="password"
-          autocomplete="current-password" required
-          class="w-full border rounded-xl p-3">
-      </div>
-
-      <p id="loginError" class="text-sm text-red-600" role="alert"></p>
-
-      <button id="loginButton" type="submit"
-        class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold p-3 rounded-xl">
-        Iniciar sesión
-      </button>
-    </form>
-
-    <p class="text-xs text-center text-slate-400 mt-6">
-      Acceso exclusivo · Centro Rodados
-    </p>
+  <div class="text-center mb-7">
+   <div class="text-5xl mb-3">🏍️</div>
+   <h1 class="text-2xl font-extrabold">CENTRO RODADOS</h1>
+   <p class="text-sm text-slate-500 mt-2">CRM Comercial · Acceso privado</p>
   </div>
+
+  <form id="loginForm" class="space-y-4">
+   <div>
+    <label class="block text-sm font-bold mb-1">Usuario</label>
+    <input id="loginUsuario" type="text"
+     autocomplete="username" required
+     class="w-full border rounded-xl p-3">
+   </div>
+
+   <div>
+    <label class="block text-sm font-bold mb-1">Contraseña</label>
+    <input id="loginPassword" type="password"
+     autocomplete="current-password" required
+     class="w-full border rounded-xl p-3">
+   </div>
+
+   <p id="loginError" class="text-sm text-red-600" role="alert"></p>
+
+   <button id="loginButton" type="submit"
+    class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold p-3 rounded-xl">
+    Iniciar sesión
+   </button>
+  </form>
+
+  <p class="text-xs text-center text-slate-400 mt-6">
+   Acceso exclusivo · Centro Rodados
+  </p>
+ </div>
 </section>
 
+<!-- CRM: PERMANECE OCULTO HASTA VALIDAR LA SESIÓN -->
+<div id="crmApp" hidden>
 
 <header class="bg-slate-900 text-white p-4 shadow-lg">
  <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
@@ -67,10 +73,23 @@ button{cursor:pointer}
    <h1 class="text-xl font-extrabold">🏍️ CENTRO RODADOS</h1>
    <p class="text-xs text-slate-300">CRM Comercial · SeaTable</p>
   </div>
+
   <div class="flex flex-wrap gap-2">
-   <button id="btnSync" class="bg-sky-600 px-4 py-2 rounded-lg font-bold">🔄 Sincronizar</button>
-   <button id="btnExport" class="bg-emerald-600 px-4 py-2 rounded-lg font-bold">📥 Exportar CSV</button>
-   <button id="btnDark" class="bg-slate-700 px-4 py-2 rounded-lg">🌙</button>
+   <button id="btnSync" class="bg-sky-600 px-4 py-2 rounded-lg font-bold">
+    🔄 Sincronizar
+   </button>
+
+   <button id="btnExport" class="bg-emerald-600 px-4 py-2 rounded-lg font-bold">
+    📥 Exportar CSV
+   </button>
+
+   <button id="btnDark" class="bg-slate-700 px-4 py-2 rounded-lg">
+    🌙
+   </button>
+
+   <button id="btnLogout" class="bg-red-600 px-4 py-2 rounded-lg font-bold">
+    🚪 Cerrar sesión
+   </button>
   </div>
  </div>
 </header>
@@ -86,55 +105,70 @@ button{cursor:pointer}
  </div>
 
  <section class="grid grid-cols-2 md:grid-cols-5 gap-3">
+
   <div class="panel p-4">
    <p class="text-xs text-slate-500">Total clientes</p>
    <p id="kTotal" class="text-3xl font-extrabold">0</p>
   </div>
+
   <div class="panel p-4">
    <p class="text-xs text-slate-500">Calientes</p>
    <p id="kCalientes" class="text-3xl font-extrabold text-red-500">0</p>
   </div>
+
   <div class="panel p-4">
    <p class="text-xs text-slate-500">En seguimiento</p>
    <p id="kSeguimiento" class="text-3xl font-extrabold text-sky-600">0</p>
   </div>
+
   <div class="panel p-4">
    <p class="text-xs text-slate-500">Vendidos</p>
    <p id="kVendidos" class="text-3xl font-extrabold text-emerald-600">0</p>
   </div>
+
   <div class="panel p-4">
    <p class="text-xs text-slate-500">Perdidos</p>
    <p id="kPerdidos" class="text-3xl font-extrabold text-slate-500">0</p>
   </div>
+
  </section>
 
  <section class="panel p-4 space-y-3">
   <h3 class="font-bold">🔎 Buscar y filtrar clientes</h3>
+
   <input id="buscar" class="w-full border rounded-xl p-3 text-sm"
    placeholder="Buscar nombre, teléfono, ID, modelo o comentario...">
 
   <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+
    <select id="fEtapa" class="border rounded-lg p-2 text-sm">
     <option value="">Todas las etapas</option>
    </select>
+
    <select id="fTemperatura" class="border rounded-lg p-2 text-sm">
     <option value="">Todas las temperaturas</option>
    </select>
+
    <select id="fPago" class="border rounded-lg p-2 text-sm">
     <option value="">Todos los pagos</option>
    </select>
+
    <select id="fLocalidad" class="border rounded-lg p-2 text-sm">
     <option value="">Todas las localidades</option>
    </select>
+
   </div>
 
   <div class="flex justify-between items-center">
    <span id="contador" class="text-xs text-slate-500">0 resultados</span>
-   <button id="limpiar" class="text-sky-600 font-bold text-sm">Limpiar filtros</button>
+   <button id="limpiar" class="text-sky-600 font-bold text-sm">
+    Limpiar filtros
+   </button>
   </div>
  </section>
 
  <section class="panel overflow-hidden">
+
   <div class="p-4 border-b flex justify-between items-center">
    <h3 class="font-bold">📋 Cartera de clientes</h3>
    <span class="text-xs text-slate-500">Datos de SeaTable</span>
@@ -156,25 +190,167 @@ button{cursor:pointer}
       <th>Acción</th>
      </tr>
     </thead>
+
     <tbody id="tabla">
-     <tr><td colspan="10" class="text-center p-8">Cargando clientes...</td></tr>
+     <tr>
+      <td colspan="10" class="text-center p-8">Cargando clientes...</td>
+     </tr>
     </tbody>
    </table>
   </div>
+
  </section>
 
  <div class="text-center text-xs text-slate-400 pb-5">
   Centro Rodados · Conexión directa con SeaTable · Modo lectura
  </div>
+
 </main>
+</div>
 
 <script>
-const API_URL = 'https://crm-centro-rodados-api.onrender.com/api/clientes';
+const API_BASE = 'https://crm-centro-rodados-api.onrender.com/api';
+const API_CLIENTES = API_BASE + '/clientes';
 
 let clientes = [];
 let filtrados = [];
+let autenticado = false;
 
 const $ = id => document.getElementById(id);
+
+// ------------------------------------
+// CONTROL DE ACCESO
+// ------------------------------------
+
+function mostrarLogin(mensaje = '') {
+ autenticado = false;
+ clientes = [];
+ filtrados = [];
+
+ $('crmApp').hidden = true;
+ $('loginScreen').hidden = false;
+
+ $('loginError').textContent = mensaje;
+ $('loginPassword').value = '';
+
+ $('kTotal').textContent = '0';
+ $('kCalientes').textContent = '0';
+ $('kSeguimiento').textContent = '0';
+ $('kVendidos').textContent = '0';
+ $('kPerdidos').textContent = '0';
+
+ $('tabla').innerHTML = '';
+ $('loginUsuario').focus();
+}
+
+function mostrarCRM() {
+ autenticado = true;
+ $('loginScreen').hidden = true;
+ $('crmApp').hidden = false;
+}
+
+async function comprobarSesion() {
+ try {
+  const respuesta = await fetch(API_BASE + '/session', {
+   method: 'GET',
+   credentials: 'include',
+   cache: 'no-store'
+  });
+
+  if (!respuesta.ok) {
+   mostrarLogin('Iniciá sesión para continuar.');
+   return;
+  }
+
+  const data = await respuesta.json();
+
+  if (data.authenticated) {
+   mostrarCRM();
+   await sincronizar();
+  } else {
+   mostrarLogin();
+  }
+
+ } catch (error) {
+  console.error('Error verificando sesión:', error);
+  mostrarLogin('No se pudo conectar con el servidor. Intentá nuevamente.');
+ }
+}
+
+$('loginForm').addEventListener('submit', async event => {
+ event.preventDefault();
+
+ const usuario = $('loginUsuario').value.trim();
+ const contrasena = $('loginPassword').value;
+
+ const boton = $('loginButton');
+
+ boton.disabled = true;
+ boton.textContent = 'Verificando...';
+ $('loginError').textContent = '';
+
+ try {
+  const respuesta = await fetch(API_BASE + '/login', {
+   method: 'POST',
+   credentials: 'include',
+   headers: {
+    'Content-Type': 'application/json'
+   },
+   body: JSON.stringify({
+    usuario,
+    contrasena
+   })
+  });
+
+  const data = await respuesta.json();
+
+  if (!respuesta.ok || !data.ok) {
+   throw new Error(data.error || 'No se pudo iniciar sesión.');
+  }
+
+  $('loginPassword').value = '';
+
+  mostrarCRM();
+  await sincronizar();
+
+ } catch (error) {
+  console.error('Login error:', error);
+  $('loginError').textContent = error.message;
+
+ } finally {
+  boton.disabled = false;
+  boton.textContent = 'Iniciar sesión';
+ }
+});
+
+async function cerrarSesion() {
+ $('btnLogout').disabled = true;
+
+ try {
+  const respuesta = await fetch(API_BASE + '/logout', {
+   method: 'POST',
+   credentials: 'include',
+   cache: 'no-store'
+  });
+
+  if (!respuesta.ok) {
+   throw new Error('No se pudo cerrar la sesión.');
+  }
+
+  mostrarLogin('Sesión cerrada correctamente.');
+
+ } catch (error) {
+  console.error('Logout error:', error);
+  alert(error.message);
+
+ } finally {
+  $('btnLogout').disabled = false;
+ }
+}
+
+// ------------------------------------
+// DATOS Y FUNCIONES DEL CRM
+// ------------------------------------
 
 function valor(obj, campo) {
  return obj[campo] ?? '';
@@ -219,18 +395,23 @@ function mapear(row) {
 
 function escapar(texto) {
  return String(texto ?? '').replace(/[&<>"']/g, c => ({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
  }[c]));
 }
 
 function whatsapp(numero) {
  let n = String(numero).replace(/\D/g,'');
+
  if (!n) return '';
  if (n.startsWith('549')) return n;
  if (n.startsWith('54')) return '549' + n.slice(2);
  if (n.startsWith('0')) n = n.slice(1);
  if (n.startsWith('15')) n = n.slice(2);
+
  return '549' + n;
 }
 
@@ -240,15 +421,19 @@ function esEtapa(valor, palabra) {
 
 function actualizarIndicadores() {
  $('kTotal').textContent = clientes.length;
+
  $('kCalientes').textContent = clientes.filter(c =>
   c.temperatura.toLowerCase().includes('caliente')
  ).length;
+
  $('kVendidos').textContent = clientes.filter(c =>
   esEtapa(c.etapa,'vendid')
  ).length;
+
  $('kPerdidos').textContent = clientes.filter(c =>
   esEtapa(c.etapa,'perdid')
  ).length;
+
  $('kSeguimiento').textContent = clientes.filter(c =>
   !esEtapa(c.etapa,'vendid') && !esEtapa(c.etapa,'perdid')
  ).length;
@@ -257,11 +442,15 @@ function actualizarIndicadores() {
 function llenarFiltro(id, propiedad, titulo) {
  const select = $(id);
  const anterior = select.value;
- const valores = [...new Set(clientes.map(c=>c[propiedad]).filter(Boolean))]
-  .sort((a,b)=>a.localeCompare(b,'es'));
+
+ const valores = [
+  ...new Set(clientes.map(c=>c[propiedad]).filter(Boolean))
+ ].sort((a,b)=>a.localeCompare(b,'es'));
 
  select.innerHTML = `<option value="">${titulo}</option>` +
-  valores.map(v=>`<option value="${escapar(v)}">${escapar(v)}</option>`).join('');
+  valores.map(v =>
+   `<option value="${escapar(v)}">${escapar(v)}</option>`
+  ).join('');
 
  if (valores.includes(anterior)) select.value = anterior;
 }
@@ -309,48 +498,78 @@ function dibujarTabla() {
 
  $('tabla').innerHTML = filtrados.map(c => {
   const etapa = c.etapa.toLowerCase();
+
   let color = 'bg-slate-100 text-slate-700';
+
   if (etapa.includes('vendid')) color = 'bg-emerald-100 text-emerald-800';
   else if (etapa.includes('perdid')) color = 'bg-gray-200 text-gray-700';
   else if (etapa.includes('negoci')) color = 'bg-orange-100 text-orange-800';
   else if (etapa.includes('contact')) color = 'bg-sky-100 text-sky-800';
 
   const telefono = whatsapp(c.contacto);
+
   const enlace = telefono
    ? `<a target="_blank" rel="noopener" href="https://wa.me/${escapar(telefono)}" class="bg-emerald-500 text-white px-3 py-2 rounded-lg inline-block">WhatsApp</a>`
    : '<span class="text-slate-400">Sin teléfono</span>';
 
   return `<tr>
    <td class="font-bold">${escapar(c.idCliente)}</td>
+
    <td>
     <div class="font-bold">${escapar(c.nombre)}</div>
     <div class="text-xs text-slate-500">${escapar(c.contacto)}</div>
    </td>
+
    <td>
     <div>${escapar(c.modelo)}</div>
     <div class="text-xs text-slate-500">${escapar(c.cc)}</div>
    </td>
+
    <td>${escapar(c.pago)}</td>
    <td>${escapar(c.disponible)}</td>
-   <td><span class="${color} px-2 py-1 rounded-lg text-xs font-bold">${escapar(c.etapa)}</span></td>
+
+   <td>
+    <span class="${color} px-2 py-1 rounded-lg text-xs font-bold">
+     ${escapar(c.etapa)}
+    </span>
+   </td>
+
    <td>${escapar(c.temperatura)}</td>
+
    <td>
     <div>${escapar(c.proxSeg)}</div>
     <div class="text-xs text-slate-500">${escapar(c.diaSeg)}</div>
    </td>
+
    <td>${escapar(c.deDonde)}</td>
    <td>${enlace}</td>
   </tr>`;
  }).join('');
 }
 
+// ------------------------------------
+// SINCRONIZACIÓN AUTENTICADA
+// ------------------------------------
+
 async function sincronizar() {
+ if (!autenticado) return;
+
  $('estado').textContent = 'Conectando con SeaTable...';
  $('btnSync').disabled = true;
  $('btnSync').textContent = '⏳ Cargando...';
 
  try {
-  const respuesta = await fetch(API_URL,{cache:'no-store'});
+  const respuesta = await fetch(API_CLIENTES, {
+   method: 'GET',
+   credentials: 'include',
+   cache: 'no-store'
+  });
+
+  if (respuesta.status === 401) {
+   mostrarLogin('La sesión venció. Volvé a iniciar sesión.');
+   return;
+  }
+
   if (!respuesta.ok) {
    throw new Error('Error HTTP ' + respuesta.status);
   }
@@ -362,6 +581,7 @@ async function sincronizar() {
   }
 
   clientes = data.clientes.map(mapear);
+
   actualizarIndicadores();
   prepararFiltros();
   filtrar();
@@ -374,16 +594,26 @@ async function sincronizar() {
 
  } catch (error) {
   console.error(error);
-  $('estado').textContent = '❌ Error de conexión: ' + error.message;
+
+  $('estado').textContent =
+   '❌ Error de conexión: ' + error.message;
+
   $('tabla').innerHTML =
    `<tr><td colspan="10" class="text-center text-red-500 p-8">${escapar(error.message)}</td></tr>`;
+
  } finally {
   $('btnSync').disabled = false;
   $('btnSync').textContent = '🔄 Sincronizar';
  }
 }
 
+// ------------------------------------
+// EXPORTAR CSV
+// ------------------------------------
+
 function exportarCSV() {
+ if (!autenticado) return;
+
  if (!filtrados.length) {
   alert('No hay clientes para exportar.');
   return;
@@ -421,26 +651,41 @@ function exportarCSV() {
   fila.map(v=>'"'+String(v ?? '').replace(/"/g,'""')+'"').join(';')
  ).join('\r\n');
 
- const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const blob = new Blob([csv], {
+  type:'text/csv;charset=utf-8;'
+ });
+
  const url = URL.createObjectURL(blob);
  const a = document.createElement('a');
+
  a.href = url;
  a.download = 'clientes-centro-rodados.csv';
  a.click();
+
  URL.revokeObjectURL(url);
 }
 
+// ------------------------------------
+// EVENTOS
+// ------------------------------------
+
 $('btnSync').addEventListener('click',sincronizar);
 $('btnExport').addEventListener('click',exportarCSV);
+$('btnLogout').addEventListener('click',cerrarSesion);
+
 $('buscar').addEventListener('input',filtrar);
 
-['fEtapa','fTemperatura','fPago','fLocalidad'].forEach(id=>{
+['fEtapa','fTemperatura','fPago','fLocalidad'].forEach(id => {
  $(id).addEventListener('change',filtrar);
 });
 
 $('limpiar').addEventListener('click',()=>{
  $('buscar').value = '';
- ['fEtapa','fTemperatura','fPago','fLocalidad'].forEach(id=>$(id).value='');
+
+ ['fEtapa','fTemperatura','fPago','fLocalidad'].forEach(id=>{
+  $(id).value = '';
+ });
+
  filtrar();
 });
 
@@ -448,7 +693,12 @@ $('btnDark').addEventListener('click',()=>{
  document.documentElement.classList.toggle('dark');
 });
 
-sincronizar();
+// ------------------------------------
+// INICIO: PRIMERO VERIFICAR SESIÓN
+// ------------------------------------
+
+comprobarSesion();
+
 </script>
 </body>
 </html>
