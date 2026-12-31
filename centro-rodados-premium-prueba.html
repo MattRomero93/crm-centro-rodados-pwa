@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07151b">
+<title>Centro Rodados | CRM Premium</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--cyan:#16c7df;--ink:#07151b;--muted:#819198;--line:#e7edf0;--bg:#f3f6f7;--shadow:0 12px 34px rgba(8,32,42,.055)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#172a32;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em}
+[hidden]{display:none!important}button{cursor:pointer;transition:.18s}button:hover{transform:translateY(-1px)}button:disabled{opacity:.6;cursor:wait;transform:none}
+.login-screen{background:radial-gradient(ellipse at 75% 15%,rgba(22,199,223,.16),transparent 35%),linear-gradient(135deg,#061218,#0b2029 58%,#07151b)}
+.login-card{background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.65);box-shadow:0 30px 90px rgba(0,0,0,.32);backdrop-filter:blur(18px)}
+.login-logo-wrap{background:linear-gradient(145deg,#07151b,#102d37);border-radius:18px;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;min-height:94px;width:min(100%,310px)}
+.brand-logo{display:block;object-fit:contain;max-width:100%;height:auto}.login-logo{width:270px;max-height:105px}
+.field{width:100%;min-width:0;border:1px solid #dce5e9;border-radius:12px;padding:12px 14px;background:#fff;color:#15252d;outline:none;transition:border .2s,box-shadow .2s}
+.field:focus{border-color:#079bb5;box-shadow:0 0 0 4px rgba(22,199,223,.13)}
+.primary{background:var(--cyan);color:#05232a;box-shadow:0 7px 18px rgba(22,199,223,.18)}.primary:hover{background:#32d5e9}
+.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#07151b;color:#dce9ed;padding:25px 17px;display:flex;flex-direction:column;z-index:20}
+.side-brand{padding:5px 10px 25px;border-bottom:1px solid rgba(255,255,255,.1)}.side-logo{width:178px;max-height:68px}
+.side-caption{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#6f8992;font-weight:800;margin:25px 12px 10px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:11px;color:#9eb0b6;font-size:13px;font-weight:650;text-decoration:none;margin:3px 0}
+.nav-link:hover,.nav-link.active{background:rgba(22,199,223,.13);color:#54d9e9}.nav-icon{width:20px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding:17px 10px 0;color:#71858d;font-size:11px;line-height:1.6}
+.main-area{margin-left:248px;min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10}
+.top-kicker,.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#8a9aa1}.top-title{font-size:14px;font-weight:750;color:#1a3039}
+.top-actions{display:flex;gap:8px;align-items:center}.top-btn{border:1px solid #e1e9ec;background:#fff;color:#41545c;padding:9px 13px;border-radius:10px;font-size:12px;font-weight:700}.page{max-width:1600px;margin:auto;padding:30px 34px 24px}
+.hero{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(110deg,rgba(5,20,26,.97),rgba(8,43,53,.92)),radial-gradient(circle at 85% 20%,rgba(22,199,223,.35),transparent 30%);color:#fff;padding:30px 34px;min-height:158px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 16px 35px rgba(4,24,31,.13)}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(77,220,235,.16);border-radius:50%;right:9%;top:-155px;box-shadow:0 0 0 35px rgba(77,220,235,.035),0 0 0 70px rgba(77,220,235,.025)}
+.hero h1{font-size:clamp(25px,3vw,35px);line-height:1.1;font-weight:800;letter-spacing:-.045em;margin:9px 0}.hero p{color:#a9c0c7;font-size:13px}.hero .eyebrow{color:#5dd8e7}
+.hero-status{position:relative;z-index:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);padding:13px 16px;border-radius:13px;min-width:180px}
+.hero-status strong{display:block;font-size:13px;color:#eafcff}.hero-status span{font-size:11px;color:#9db7be}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:18px 0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.stat{padding:17px 18px;min-height:108px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:75px;height:75px;right:-30px;top:-32px;border-radius:50%;background:rgba(22,199,223,.07)}
+.stat-label{font-size:11px;color:#819198;font-weight:700}.stat-value{font-size:31px;font-weight:800;letter-spacing:-.06em;margin-top:8px;color:#142a33}.stat-note{font-size:10px;color:#a0adb2;margin-top:1px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:16px;align-items:start}.section-head{padding:18px 20px;border-bottom:1px solid #edf1f3;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.section-title{font-size:15px;font-weight:800;color:#172a32}.section-sub{font-size:11px;color:#9aa8ad;margin-top:4px}
+.search-area{padding:17px 20px 14px}.filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}.filter-grid .field{font-size:12px;padding:10px 12px}
+.table-shell{overflow:auto;max-height:68vh;border-radius:0 0 17px 17px}table{border-collapse:separate;border-spacing:0;min-width:1120px;width:100%}
+th{background:#f3f7f8;position:sticky;top:0;z-index:2;color:#75868d;font-size:9px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+td,th{padding:13px 12px;text-align:left;white-space:nowrap}td{font-size:11px;color:#354950}tbody tr{border-bottom:1px solid #edf1f3}tbody tr:hover td{background:#f8fcfd}
+.action-link{display:inline-flex;align-items:center;justify-content:center;background:#18b978;color:white;font-size:11px;font-weight:750;padding:8px 11px;border-radius:9px;text-decoration:none}.action-link:hover{background:#119b63}
+.quick-panel{padding:18px}.quick-item{display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #edf1f3}.quick-item:last-child{border:0}.quick-icon{width:33px;height:33px;border-radius:10px;background:#e8f9fb;color:#079bb5;display:grid;place-items:center;flex:none}.quick-item strong{display:block;font-size:12px;color:#243a43}.quick-item span{display:block;font-size:10px;color:#91a0a6;margin-top:3px;line-height:1.45}
+.quick-action{display:block;text-align:left;width:100%;border:1px solid #e5ecef;background:#fff;padding:12px;border-radius:11px;font-size:11px;font-weight:750;color:#3c5159;margin-top:9px}.quick-action:hover{border-color:#8edce6;background:#f5fcfd}
+.dark body{background:#0b151a;color:#e3edf0}.dark .main-area,.dark .topbar{background:#0b151a}.dark .topbar,.dark .panel{border-color:#263a43}.dark .topbar,.dark .panel{background:#13232b;color:#e3edf0}.dark .top-title,.dark .section-title,.dark .stat-value{color:#edf7f9}.dark .stat-label,.dark .section-sub,.dark .stat-note{color:#9aadb5}.dark .field,.dark .top-btn,.dark .quick-action{background:#0c1a20;color:#e7f2f5;border-color:#344b55}.dark th{background:#1c333d;color:#a9bdc5}.dark td{color:#d4e2e6}.dark tbody tr:hover td{background:#192d36}.dark tbody tr{border-color:#263a43}.dark .section-head,.dark .quick-item{border-color:#263a43}.dark .quick-item strong{color:#e4f0f3}
+@media(max-width:1100px){.sidebar{width:205px}.main-area{margin-left:205px}.content-grid{grid-template-columns:1fr}.quick-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-panel h3{grid-column:1/-1}.quick-item{border:0}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.sidebar{position:static;width:auto;height:auto;padding:12px 14px;display:block}.side-brand{padding:0 4px 10px;border:0}.side-logo{width:145px;max-height:52px}.side-caption,.side-bottom{display:none}.sidebar nav{display:flex;overflow:auto;gap:5px}.nav-link{white-space:nowrap;padding:9px 11px;margin:0;font-size:11px}.main-area{margin:0}.topbar{height:auto;padding:12px 15px;gap:8px;flex-wrap:wrap}.top-actions{flex-wrap:wrap}.top-btn{padding:8px 9px;font-size:10px}.page{padding:16px 13px}.hero{padding:22px 20px;min-height:140px;border-radius:17px}.hero-status{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px;min-height:94px}.stat-value{font-size:27px}.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head,.search-area{padding:14px}.quick-panel{grid-template-columns:1fr}.quick-item{padding:8px 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-screen min-h-screen flex items-center justify-center p-5">
+ <div class="login-card rounded-[28px] p-7 sm:p-9 w-full max-w-md text-slate-800">
+  <div class="text-center mb-8"><div class="login-logo-wrap mb-6"><img class="brand-logo login-logo" src="logo-centro-rodados.png" alt="Centro Rodados Motos"></div><p class="text-[10px] tracking-[.18em] uppercase font-extrabold text-slate-400">Plataforma comercial privada</p><h1 class="text-2xl font-extrabold tracking-tight mt-2">Bienvenido</h1><p class="text-sm text-slate-500 mt-2">Ingresá para gestionar tu cartera de clientes.</p></div>
+  <form id="loginForm" class="space-y-4"><div><label class="block text-xs font-bold text-slate-600 mb-2" for="loginUsuario">USUARIO</label><input id="loginUsuario" type="text" autocomplete="username" required class="field" placeholder="Tu usuario"></div><div><label class="block text-xs font-bold text-slate-600 mb-2" for="loginPassword">CONTRASEÑA</label><input id="loginPassword" type="password" autocomplete="current-password" required class="field" placeholder="Tu contraseña"></div><p id="loginError" class="text-sm text-red-600 min-h-5" role="alert"></p><button id="loginButton" type="submit" class="primary w-full font-extrabold p-3.5 rounded-xl">Iniciar sesión →</button></form>
+  <div class="flex items-center justify-center gap-2 mt-7 text-xs text-slate-400"><span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span> Acceso exclusivo · Centro Rodados</div>
+ </div>
+</section>
+<div id="crmApp" hidden class="app-shell">
+<aside class="sidebar">
+ <div class="side-brand"><img class="brand-logo side-logo" src="logo-centro-rodados.png" alt="Centro Rodados Motos"></div>
+ <p class="side-caption">Espacio de trabajo</p>
+ <nav><a class="nav-link active" href="#inicio"><span class="nav-icon">⌂</span>Resumen</a><a class="nav-link" href="#clientes"><span class="nav-icon">▤</span>Clientes</a><a class="nav-link" href="#filtros"><span class="nav-icon">⌕</span>Buscar y filtrar</a></nav>
+ <div class="side-bottom">CENTRO RODADOS MOTOS<br>CRM comercial privado<br><span class="text-cyan-400">● Conexión protegida</span></div>
+</aside>
+<div class="main-area">
+<header class="topbar"><div><p class="top-kicker">Gestión comercial / SeaTable</p><p class="top-title">Panel de control</p></div><div class="top-actions"><button id="btnSync" class="primary top-btn">↻ Sincronizar</button><button id="btnExport" class="top-btn">↓ Exportar CSV</button><button id="btnDark" class="top-btn" aria-label="Cambiar tema">◐ Tema</button><button id="btnLogout" class="top-btn">Cerrar sesión</button></div></header>
+<main class="page space-y-5" id="inicio">
+<section class="hero"><div class="relative z-10"><p class="eyebrow">Centro Rodados · Panel de control</p><h1>Tu cartera comercial.</h1><p>Una visión clara de tus clientes, seguimientos y oportunidades.</p></div><div class="hero-status"><strong id="estado">Conectando con SeaTable...</strong><span id="ultimaSync">Esperando sincronización</span></div></section>
+<section class="stats">
+ <div class="panel stat"><p class="stat-label">Total clientes</p><p id="kTotal" class="stat-value">0</p><p class="stat-note">Cartera registrada</p></div>
+ <div class="panel stat"><p class="stat-label">Calientes</p><p id="kCalientes" class="stat-value text-red-500">0</p><p class="stat-note">Alta intención</p></div>
+ <div class="panel stat"><p class="stat-label">En seguimiento</p><p id="kSeguimiento" class="stat-value text-sky-600">0</p><p class="stat-note">Oportunidades abiertas</p></div>
+ <div class="panel stat"><p class="stat-label">Vendidos</p><p id="kVendidos" class="stat-value text-emerald-600">0</p><p class="stat-note">Operaciones cerradas</p></div>
+ <div class="panel stat"><p class="stat-label">Perdidos</p><p id="kPerdidos" class="stat-value">0</p><p class="stat-note">Oportunidades cerradas</p></div>
+</section>
+<div class="content-grid">
+<div class="space-y-4">
+<section class="panel" id="filtros"><div class="search-area"><p class="eyebrow">Explorar cartera</p><div class="flex justify-between items-center gap-2 mt-1"><h2 class="section-title">Buscar y filtrar clientes</h2><span class="text-[10px] text-slate-400">Búsqueda inteligente</span></div><input id="buscar" class="field mt-4" placeholder="Buscar por nombre, teléfono, ID, modelo o comentario..." aria-label="Buscar clientes"><div class="filter-grid"><select id="fEtapa" class="field"><option value="">Todas las etapas</option></select><select id="fTemperatura" class="field"><option value="">Todas las temperaturas</option></select><select id="fPago" class="field"><option value="">Todos los pagos</option></select><select id="fLocalidad" class="field"><option value="">Todas las localidades</option></select></div><div class="flex justify-between items-center gap-3 mt-3"><span id="contador" class="text-xs text-slate-500">0 resultados</span><button id="limpiar" class="text-sm font-bold text-sky-600">Limpiar filtros ×</button></div></div></section>
+<section class="panel overflow-hidden" id="clientes"><div class="section-head"><div><p class="eyebrow">Base de datos</p><h2 class="section-title mt-1">Cartera de clientes</h2><p class="section-sub">Información sincronizada desde SeaTable</p></div><span class="text-[10px] text-slate-400 border rounded-full px-3 py-2">SOLO LECTURA</span></div><div class="table-shell"><table><thead><tr><th>ID</th><th>Cliente / Contacto</th><th>Modelo / CC</th><th>Pago</th><th>Disponible</th><th>Etapa</th><th>Temperatura</th><th>Próximo seguimiento</th><th>Localidad</th><th>Acción</th></tr></thead><tbody id="tabla"><tr><td colspan="10" class="text-center p-8">Cargando clientes...</td></tr></tbody></table></div></section>
+</div>
+<aside class="panel quick-panel"><h3 class="section-title">Accesos rápidos</h3><div class="quick-item"><div class="quick-icon">↻</div><div><strong>Sincronización</strong><span>Traé los últimos datos de tu cartera.</span></div></div><div class="quick-item"><div class="quick-icon">⌕</div><div><strong>Encontrar clientes</strong><span>Usá el buscador y combiná filtros.</span></div></div><div class="quick-item"><div class="quick-icon">↗</div><div><strong>Contactar por WhatsApp</strong><span>Acceso directo desde cada registro.</span></div></div><div class="quick-item"><div class="quick-icon">⇩</div><div><strong>Exportar información</strong><span>Descargá los resultados filtrados.</span></div></div><button class="quick-action" id="quickSync">↻ &nbsp; Actualizar cartera</button><button class="quick-action" id="quickClear">× &nbsp; Quitar todos los filtros</button></aside>
+</div>
+<footer class="text-center text-[10px] text-slate-400 py-5">CENTRO RODADOS MOTOS · Gestión comercial privada · Conexión SeaTable en modo lectura</footer>
+</main></div></div>
+<script>
+'use strict';
+const API_BASE='https://crm-centro-rodados-api.onrender.com/api';
+const API_CLIENTES=API_BASE+'/clientes';
+let clientes=[],filtrados=[],autenticado=false;
+const $=id=>document.getElementById(id);
+function mostrarLogin(mensaje=''){
+ autenticado=false;clientes=[];filtrados=[];$('crmApp').hidden=true;$('loginScreen').hidden=false;
+ $('loginError').textContent=mensaje;$('loginPassword').value='';
+ ['kTotal','kCalientes','kSeguimiento','kVendidos','kPerdidos'].forEach(id=>$(id).textContent='0');$('tabla').innerHTML='';
+}
+function mostrarCRM(){autenticado=true;$('loginScreen').hidden=true;$('crmApp').hidden=false;}
+async function comprobarSesion(){
+ try{const respuesta=await fetch(API_BASE+'/session',{method:'GET',credentials:'include',cache:'no-store'});if(!respuesta.ok){mostrarLogin('Iniciá sesión para continuar.');return;}const data=await respuesta.json();if(data.authenticated){mostrarCRM();await sincronizar();}else mostrarLogin();}
+ catch(error){console.error('Error verificando sesión:',error);mostrarLogin('No se pudo conectar con el servidor. Intentá nuevamente.');}
+}
+$('loginForm').addEventListener('submit',async event=>{
+ event.preventDefault();const usuario=$('loginUsuario').value.trim(),contrasena=$('loginPassword').value,boton=$('loginButton');
+ if(!usuario||!contrasena){$('loginError').textContent='Completá usuario y contraseña.';return;}
+ boton.disabled=true;boton.textContent='Verificando...';$('loginError').textContent='';
+ try{const respuesta=await fetch(API_BASE+'/login',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({usuario,contrasena})});const data=await respuesta.json().catch(()=>({}));if(!respuesta.ok||!data.ok)throw new Error(data.error||'No se pudo iniciar sesión.');$('loginPassword').value='';mostrarCRM();await sincronizar();}
+ catch(error){console.error('Login error:',error);$('loginError').textContent=error.message||'Error de conexión.';}
+ finally{boton.disabled=false;boton.textContent='Iniciar sesión →';}
+});
+async function cerrarSesion(){
+ $('btnLogout').disabled=true;try{const respuesta=await fetch(API_BASE+'/logout',{method:'POST',credentials:'include',cache:'no-store'});if(!respuesta.ok)throw new Error('No se pudo cerrar la sesión.');mostrarLogin('Sesión cerrada correctamente.');}
+ catch(error){console.error('Logout error:',error);alert(error.message);}finally{$('btnLogout').disabled=false;}
+}
+function normalizar(valor){if(Array.isArray(valor))return valor.join(', ');if(valor===null||valor===undefined)return '';if(typeof valor==='object')return JSON.stringify(valor);return String(valor);}
+function campo(obj,nombre){return normalizar(obj[nombre]??'').trim();}
+function mapear(row){return {_rowId:row._id||'',idCliente:campo(row,'ID CLIENTE'),fechaIngreso:campo(row,'FECHA INGRESO'),nombre:campo(row,'NOMBRE CLIENTE'),contacto:campo(row,'CONTACTO'),modelo:campo(row,'MODELO'),cc:campo(row,'CC'),pago:campo(row,'PAGO'),disponible:campo(row,'DISPONIBLE'),etapa:campo(row,'ETAPA'),temperatura:campo(row,'TEMPERATURA'),ultContacto:campo(row,'ULT CONTACTO'),proxAccion:campo(row,'PROX ACCIÓN'),proxSeg:campo(row,'PROX SEG'),diaSeg:campo(row,'DIA SEG'),comentario:campo(row,'COMENTARIO'),objecion:campo(row,'OBJECIÓN'),motivoPerdida:campo(row,'MOTIVO DE PÉRDIDA'),deDonde:campo(row,'DE DONDE'),fechaVenta:campo(row,'FECHA VENTA'),monto:campo(row,'MONTO')};}
+function escapar(texto){return String(texto??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function whatsapp(numero){let n=String(numero).replace(/\D/g,'');if(!n)return '';if(n.startsWith('549'))return n;if(n.startsWith('54'))return '549'+n.slice(2);if(n.startsWith('0'))n=n.slice(1);if(n.startsWith('15'))n=n.slice(2);return '549'+n;}
+function esEtapa(valor,palabra){return valor.toLowerCase().includes(palabra);}
+function actualizarIndicadores(){
+ $('kTotal').textContent=clientes.length;$('kCalientes').textContent=clientes.filter(c=>c.temperatura.toLowerCase().includes('caliente')).length;
+ $('kVendidos').textContent=clientes.filter(c=>esEtapa(c.etapa,'vendid')).length;$('kPerdidos').textContent=clientes.filter(c=>esEtapa(c.etapa,'perdid')).length;
+ $('kSeguimiento').textContent=clientes.filter(c=>!esEtapa(c.etapa,'vendid')&&!esEtapa(c.etapa,'perdid')).length;
+}
+function llenarFiltro(id,propiedad,titulo){const select=$(id),anterior=select.value;const valores=[...new Set(clientes.map(c=>c[propiedad]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));select.innerHTML=`<option value="">${titulo}</option>`+valores.map(v=>`<option value="${escapar(v)}">${escapar(v)}</option>`).join('');if(valores.includes(anterior))select.value=anterior;}
+function prepararFiltros(){llenarFiltro('fEtapa','etapa','Todas las etapas');llenarFiltro('fTemperatura','temperatura','Todas las temperaturas');llenarFiltro('fPago','pago','Todos los pagos');llenarFiltro('fLocalidad','deDonde','Todas las localidades');}
+function filtrar(){
+ const q=$('buscar').value.toLowerCase().trim(),etapa=$('fEtapa').value,temp=$('fTemperatura').value,pago=$('fPago').value,localidad=$('fLocalidad').value;
+ filtrados=clientes.filter(c=>{const texto=[c.idCliente,c.nombre,c.contacto,c.modelo,c.cc,c.pago,c.etapa,c.temperatura,c.comentario,c.objecion,c.deDonde,c.proxAccion].join(' ').toLowerCase();return(!q||texto.includes(q))&&(!etapa||c.etapa===etapa)&&(!temp||c.temperatura===temp)&&(!pago||c.pago===pago)&&(!localidad||c.deDonde===localidad);});dibujarTabla();
+}
+function dibujarTabla(){
+ $('contador').textContent=`Mostrando ${filtrados.length} de ${clientes.length} clientes`;
+ if(!filtrados.length){$('tabla').innerHTML='<tr><td colspan="10" class="text-center p-8">No hay clientes para mostrar.</td></tr>';return;}
+ $('tabla').innerHTML=filtrados.map(c=>{const etapa=c.etapa.toLowerCase();let color='bg-slate-100 text-slate-700';if(etapa.includes('vendid'))color='bg-emerald-100 text-emerald-800';else if(etapa.includes('perdid'))color='bg-gray-200 text-gray-700';else if(etapa.includes('negoci'))color='bg-orange-100 text-orange-800';else if(etapa.includes('contact'))color='bg-sky-100 text-sky-800';const telefono=whatsapp(c.contacto);const enlace=telefono?`<a target="_blank" rel="noopener" href="https://wa.me/${escapar(telefono)}" class="action-link">WhatsApp ↗</a>`:'<span class="text-slate-400">Sin teléfono</span>';
+ return `<tr><td class="font-bold">${escapar(c.idCliente)}</td><td><div class="font-bold">${escapar(c.nombre)}</div><div class="text-xs text-slate-500">${escapar(c.contacto)}</div></td><td><div>${escapar(c.modelo)}</div><div class="text-xs text-slate-500">${escapar(c.cc)}</div></td><td>${escapar(c.pago)}</td><td>${escapar(c.disponible)}</td><td><span class="${color} px-2.5 py-1.5 rounded-full text-[10px] font-bold">${escapar(c.etapa)}</span></td><td>${escapar(c.temperatura)}</td><td><div>${escapar(c.proxSeg)}</div><div class="text-xs text-slate-500">${escapar(c.diaSeg)}</div></td><td>${escapar(c.deDonde)}</td><td>${enlace}</td></tr>`;}).join('');
+}
+async function sincronizar(){
+ if(!autenticado)return;$('estado').textContent='Conectando con SeaTable...';$('btnSync').disabled=true;$('btnSync').textContent='Cargando...';
+ try{const respuesta=await fetch(API_CLIENTES,{method:'GET',credentials:'include',cache:'no-store'});if(respuesta.status===401){mostrarLogin('La sesión venció. Volvé a iniciar sesión.');return;}if(!respuesta.ok)throw new Error('Error HTTP '+respuesta.status);const data=await respuesta.json();if(!data.ok||!Array.isArray(data.clientes))throw new Error('La API no devolvió una lista válida de clientes.');clientes=data.clientes.map(mapear);actualizarIndicadores();prepararFiltros();filtrar();$('estado').textContent=`Conectado · ${clientes.length} clientes`;$('ultimaSync').textContent='Última sincronización: '+new Date().toLocaleString('es-AR');}
+ catch(error){console.error('Error sincronizando:',error);$('estado').textContent='Error de conexión';$('ultimaSync').textContent=error.message;}
+ finally{$('btnSync').disabled=false;$('btnSync').textContent='↻ Sincronizar';}
+}
+function exportarCSV(){
+ if(!clientes.length){alert('No hay clientes para exportar.');return;}
+ const columnas=[['ID','idCliente'],['Fecha ingreso','fechaIngreso'],['Nombre','nombre'],['Contacto','contacto'],['Modelo','modelo'],['CC','cc'],['Pago','pago'],['Disponible','disponible'],['Etapa','etapa'],['Temperatura','temperatura'],['Último contacto','ultContacto'],['Próxima acción','proxAccion'],['Próximo seguimiento','proxSeg'],['Día seguimiento','diaSeg'],['Comentario','comentario'],['Objeción','objecion'],['Motivo de pérdida','motivoPerdida'],['Localidad','deDonde'],['Fecha venta','fechaVenta'],['Monto','monto']];
+ const escaparCSV=valor=>'"'+String(valor??'').replace(/"/g,'""')+'"';const filas=[columnas.map(c=>escaparCSV(c[0])).join(';'),...filtrados.map(cliente=>columnas.map(c=>escaparCSV(cliente[c[1]])).join(';'))];const blob=new Blob(['\uFEFF'+filas.join('\r\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob),enlace=document.createElement('a');enlace.href=url;enlace.download='centro-rodados-clientes.csv';document.body.appendChild(enlace);enlace.click();enlace.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function limpiarFiltros(){$('buscar').value='';$('fEtapa').value='';$('fTemperatura').value='';$('fPago').value='';$('fLocalidad').value='';filtrar();}
+function cambiarTema(){document.documentElement.classList.toggle('dark');const oscuro=document.documentElement.classList.contains('dark');$('btnDark').textContent=oscuro?'☀ Tema':'◐ Tema';try{localStorage.setItem('cr-tema',oscuro?'dark':'light');}catch(e){}}
+function cargarTema(){try{if(localStorage.getItem('cr-tema')==='dark'){document.documentElement.classList.add('dark');$('btnDark').textContent='☀ Tema';}}catch(e){}}
+$('btnSync').addEventListener('click',sincronizar);$('quickSync').addEventListener('click',sincronizar);$('btnLogout').addEventListener('click',cerrarSesion);$('btnExport').addEventListener('click',exportarCSV);$('btnDark').addEventListener('click',cambiarTema);$('limpiar').addEventListener('click',limpiarFiltros);$('quickClear').addEventListener('click',limpiarFiltros);$('buscar').addEventListener('input',filtrar);['fEtapa','fTemperatura','fPago','fLocalidad'].forEach(id=>$(id).addEventListener('change',filtrar));
+cargarTema();comprobarSesion();
+</script>
+</body>
+</html>
